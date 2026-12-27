@@ -1,26 +1,56 @@
-# NOVARA — Independent Learning Platform
+# NOVARA — Independent Knowledge Platform
 
-NOVARA is a reading-first knowledge and lifelong-learning platform for a broad audience. This repository is fully independent from EDUVORA and any exam-preparation project.
+NOVARA is a reading-first knowledge universe for curious people of all ages. It is a separate product and database from EDUVORA and all exam-preparation projects.
 
 ## Stack
-- React + TypeScript + Vite
+- React 18, TypeScript and Vite
 - React Router and Lucide icons
-- Supabase client integration scaffold
-- PostgreSQL schema and Row Level Security migration
+- Supabase Auth, Postgres and Row Level Security
+- Responsive editorial interface with a distinct indigo / electric-lime identity
 
-## Local development
-1. Install Node.js 20 or newer.
-2. Clone this repository.
+## Run the frontend locally
+1. Install Node.js 20+.
+2. Clone this repository and open its folder.
 3. Run `npm install`.
 4. Copy `.env.example` to `.env.local`.
-5. Add credentials from a **new NOVARA Supabase project**.
-6. Run `npm run dev`.
+5. Add your NOVARA Supabase publishable key to `VITE_SUPABASE_PUBLISHABLE_KEY`. The project URL is already in the template.
+6. Run `npm run dev` and open the local URL printed by Vite.
 
-## Database
-Run `supabase/migrations/001_initial_schema.sql` only in the new NOVARA Supabase project. Never use EDUVORA credentials or its database.
+Never commit `.env.local`, private keys, or service-role credentials. The browser app must use only the publishable key. Do not expose a service-role key in frontend code or GitHub.
 
-## Current status
-The initial reading-first frontend, route structure, category catalogue and database foundation are committed. Authentication, production content publishing, admin tooling, progress tracking, search indexing, automated tests and deployment still need implementation and verification.
+## Complete the Supabase backend
+1. Open the NOVARA Supabase SQL Editor.
+2. Run `supabase/migrations/002_safe_backend_completion.sql`. It is designed to finish a partially applied first migration and does not drop tables or delete existing records.
+3. Confirm the migration succeeds.
+4. In Supabase Authentication, enable the sign-in providers you intend to offer and configure the site URL plus redirect URLs for local and production domains.
+5. Create your own account through NOVARA. To enable the editorial Studio for that account, run this SQL from the Supabase SQL Editor after replacing the email:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = (select id from auth.users where email = 'YOUR-EMAIL@example.com');
+```
+
+Only a trusted project owner should grant editor/admin roles. Never expose service-role credentials.
+
+## Routes included
+- `/` home and knowledge-domain overview
+- `/discover` all knowledge domains
+- `/library` published reading library with filtering
+- `/search` search results
+- `/category/:slug` domain pages
+- `/article/:slug` reading view, bookmarks, private notes and progress tracking
+- `/paths` curated reading-path concepts
+- `/sign-in`, `/create-account`, `/account`
+- `/saved`, `/history`
+- `/studio` editorial draft creation for authorized editors
+- `/about`, `/privacy`, `/terms`
+
+## Deployment
+The repository includes a GitHub Actions production-build check and SPA rewrites for common static hosts. Configure the two Vite environment variables in your hosting provider before deploying. The project URL is public configuration; the publishable key is intended for browser use but access must still be secured by RLS.
+
+## Current implementation boundaries
+The new frontend and route system are committed. Supabase Auth, published-content reads, bookmarks, private notes, reading progress and draft creation are wired to the schema. The live backend is not considered connected until the migration has run successfully and local/host environment variables are set. Production article writing, moderation workflow, full-text search, analytics, legal policy review and deployment-domain verification remain release tasks.
 
 ## Brand
 NOVARA is a working brand name. Complete trademark and domain clearance before public commercial launch.
