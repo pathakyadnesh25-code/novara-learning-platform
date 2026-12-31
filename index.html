@@ -1,1 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#171e31"/><meta name="description" content="NOVARA is an open knowledge universe. Explore ideas, connect subjects and keep learning."/><title>NOVARA — Ideas connect. Understanding grows.</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="NOVARA is an independent knowledge space for curious minds. Explore ideas, perspectives and the connections between them." />
+    <title>NOVARA — Independent Knowledge Platform</title>
+    <style>
+      *{box-sizing:border-box}
+      html,body{margin:0;min-width:320px;min-height:100%;background:#f3f1e9;color:#17231f}
+      #root{min-height:100vh}
+      .novara-boot{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:30px clamp(22px,6vw,92px);font-family:Arial,sans-serif}
+      .novara-boot-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d8ce;padding-bottom:20px}
+      .novara-boot-brand{font-size:17px;font-weight:800;letter-spacing:.22em}
+      .novara-boot-index{font:11px monospace;letter-spacing:.12em;color:#65716a}
+      .novara-boot-main{align-self:center;max-width:900px;padding:70px 0}
+      .novara-boot-kicker{font:11px monospace;letter-spacing:.18em;text-transform:uppercase;color:#68766b}
+      .novara-boot h1{max-width:850px;margin:22px 0;font-size:clamp(52px,9vw,112px);line-height:.94;letter-spacing:-.075em;font-weight:700}
+      .novara-boot h1 span{color:#a34e34}
+      .novara-boot-copy{max-width:560px;color:#65716a;font-size:16px;line-height:1.8}
+      .novara-boot-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+      .novara-boot-links a{display:inline-block;padding:14px 18px;background:#17231f;color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+      .novara-boot-links a.secondary{background:transparent;color:#17231f;border:1px solid #c9c9bd}
+      .novara-boot-foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #d9d8ce;padding-top:17px;color:#778077;font:10px monospace;letter-spacing:.08em}
+      @media(max-width:600px){.novara-boot{padding:22px}.novara-boot-index{display:none}.novara-boot h1{font-size:58px}.novara-boot-copy{font-size:14px}.novara-boot-foot{flex-direction:column}}
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="novara-boot" aria-live="polite">
+        <header class="novara-boot-head">
+          <div class="novara-boot-brand">NOVARA</div>
+          <div class="novara-boot-index">INDEPENDENT KNOWLEDGE PLATFORM / 001</div>
+        </header>
+        <section class="novara-boot-main">
+          <div class="novara-boot-kicker">A place for curious minds</div>
+          <h1>Keep asking.<br /><span>Keep discovering.</span></h1>
+          <p class="novara-boot-copy">NOVARA brings ideas, perspectives and useful knowledge together. The interactive library is starting up. If it does not appear, you can still open the discovery and reading areas below.</p>
+          <nav class="novara-boot-links" aria-label="NOVARA quick links">
+            <a href="/discover">Explore knowledge</a>
+            <a class="secondary" href="/library">Open the library</a>
+          </nav>
+        </section>
+        <footer class="novara-boot-foot"><span>INDEPENDENT BY DESIGN</span><span>SCIENCE · CULTURE · TECHNOLOGY · IDEAS</span></footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
